@@ -4,7 +4,7 @@
   import type { CoreEngine } from '$lib/engine/CoreEngine';
   import type { Direction, MouseInteractionMode } from '$lib/types';
 
-  /* eslint-disable prefer-const, no-useless-assignment */
+  /* eslint-disable prefer-const */
   let {
     engine,
     mode,
@@ -16,7 +16,7 @@
     waveDistortion = $bindable(false),
     mouseInteractionMode = $bindable('off' as MouseInteractionMode),
     showMobileControls = true,
-  } = $props<{
+  }: {
     engine: CoreEngine;
     mode: 'normal' | 'square';
     onReturn: () => void;
@@ -27,8 +27,8 @@
     waveDistortion: boolean;
     mouseInteractionMode: MouseInteractionMode;
     showMobileControls?: boolean;
-  }>();
-  /* eslint-enable prefer-const, no-useless-assignment */
+  } = $props();
+  /* eslint-enable prefer-const */
 
   const coarsePointerQuery = '(hover: none) and (pointer: coarse)';
 
