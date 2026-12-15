@@ -2,12 +2,16 @@
   import { onMount } from 'svelte';
   import type { CoreEngine } from '$lib/engine/CoreEngine';
 
-  const { onReturn, engine, mode } = $props<{
+  const {
+    onReturn,
+    engine,
+    mode,
+  }: {
     onReturn: () => void;
     engine: CoreEngine;
     mode: 'normal' | 'square';
     showMobileControls?: boolean;
-  }>();
+  } = $props();
 
   onMount(() => {
     const testWindow = window as unknown as {
