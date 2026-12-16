@@ -75,3 +75,22 @@ test.describe('Animation Flow', () => {
     await expect(checkbox).not.toBeChecked();
   });
 });
+
+test('shortcuts require viewer focus and restore the launcher', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('f');
+  const start = page.locator('#start-square');
+  await start.click();
+  const viewer = page.getByRole('application');
+  await expect(viewer).toBeFocused();
+  await page.keyboard.press('Space');
+  await page.keyboard.press('Alt+f');
+  await expect(page.getByText('FPS:')).toBeHidden();
+  await page.keyboard.press('f');
+  await expect(page.getByText('FPS:')).toBeVisible();
+  await viewer.evaluate((el) => el.blur());
+  await page.keyboard.press('Escape');
+  await viewer.focus();
+  await page.keyboard.press('Enter');
+  await expect(start).toBeFocused();
+});

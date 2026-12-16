@@ -9,6 +9,8 @@
     engine,
     mode,
     onReturn,
+    decorative = false,
+    onToggleFps,
     discoOn = $bindable(false),
     chosenColor = $bindable('green'),
     all4Directions = $bindable(false),
@@ -19,6 +21,8 @@
   }: {
     engine: CoreEngine;
     mode: 'normal' | 'square';
+    decorative?: boolean;
+    onToggleFps?: () => void;
     onReturn: () => void;
     discoOn: boolean;
     chosenColor: string;
@@ -38,26 +42,26 @@
 
   const shouldShowMobileControls = $derived(showMobileControls && isCoarsePointer);
 
-  function isEditableTarget(target: EventTarget | null): boolean {
-    if (!(target instanceof HTMLElement)) {
-      return false;
-    }
-
-    return (
-      target instanceof HTMLInputElement ||
-      target instanceof HTMLTextAreaElement ||
-      target instanceof HTMLSelectElement ||
-      target instanceof HTMLButtonElement ||
-      target.isContentEditable
-    );
-  }
-
   function handleKeyDown(event: KeyboardEvent) {
-    if (isEditableTarget(event.target)) {
+    if (
+      decorative ||
+      document.activeElement !== canvas ||
+      canvas.isContentEditable ||
+      event.defaultPrevented ||
+      event.isComposing ||
+      event.repeat ||
+      event.altKey ||
+      event.metaKey ||
+      event.ctrlKey ||
+      (event.shiftKey && event.key !== 'T')
+    ) {
       return;
     }
-
     switch (event.key) {
+      case 'f':
+        onToggleFps?.();
+        break;
+      case 'Enter':
       case 'Escape':
         returnToMenu();
         break;
@@ -162,8 +166,9 @@
         updateRainDirection('southeast');
         break;
       default:
-        break;
+        return;
     }
+    event.preventDefault();
   }
 
   function returnToMenu(): void {
@@ -216,16 +221,6 @@
     }
   }
 
-  function handleCanvasKeyDown(event: KeyboardEvent): void {
-    if (isCoarsePointer) {
-      return;
-    }
-
-    if (event.key === 'Enter' || event.key === ' ') {
-      returnToMenu();
-    }
-  }
-
   function runMobileAction(event: MouseEvent, action: () => void): void {
     event.stopPropagation();
     action();
@@ -259,7 +254,7 @@
         engine.moveSquareDown(false);
         break;
       default:
-        break;
+        return;
     }
   }
 
@@ -340,6 +335,9 @@
       };
 
       setup();
+      if (!decorative) {
+        canvas.focus();
+      }
       engine.run(mode === 'normal');
       const cleanupTouchControls = initTouchControls({
         element: canvas,
@@ -396,16 +394,17 @@
   });
 </script>
 
-<svelte:window onkeydown={handleKeyDown} />
-
 <canvas
   bind:this={canvas}
   data-digital-rain-root
-  onclick={handleCanvasClick}
-  onkeydown={handleCanvasKeyDown}
-  role={isCoarsePointer ? undefined : 'button'}
-  tabindex={isCoarsePointer ? undefined : 0}
-  aria-label={isCoarsePointer ? undefined : 'Return to settings'}
+  onclick={decorative ? undefined : handleCanvasClick}
+  onkeydown={decorative ? undefined : handleKeyDown}
+  role={decorative ? undefined : 'application'}
+  tabindex={decorative ? undefined : 0}
+  aria-hidden={decorative}
+  aria-label={decorative
+    ? undefined
+    : 'Digital Rain animation. Space pauses or resumes. Enter or Escape returns to settings.'}
   style:display="block"
   style:background="var(--canvas-bg)"
   style:cursor={isCoarsePointer ? 'default' : 'pointer'}
@@ -540,6 +539,11 @@
 {/if}
 
 <style>
+  canvas:focus-visible {
+    outline: 3px solid white;
+    outline-offset: -5px;
+    box-shadow: inset 0 0 0 7px black;
+  }
   canvas {
     width: 100vw;
     height: 100vh;

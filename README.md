@@ -17,7 +17,9 @@ Animated Matrix/Ghost in the Shell-inspired digital rain built with Svelte, Type
 ## Controls
 
 - Arrow keys: Switch directions or move the box in Square Mode
-- Spacebar: Pause
+  Keyboard shortcuts work while the animation has focus.
+
+- Spacebar: Pause or resume
 - C: Clear screen
 - D: Toggle disco
 - W/S: Increase or decrease font size
@@ -30,7 +32,7 @@ Animated Matrix/Ghost in the Shell-inspired digital rain built with Svelte, Type
 - PageUp/PageDown: Speed up or slow down
 - 1-7: Change colors
 - 8: Random color
-- Escape: Quit to menu
+- Enter or Escape: Return to settings
 
 ## Presets
 
