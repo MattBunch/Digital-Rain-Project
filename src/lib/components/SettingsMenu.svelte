@@ -167,11 +167,21 @@
 
     <div class="menu-controls fade-in">
       <div class="main-actions">
-        <CyberButton color={startBtnColor} onclick={onStartNormal} variant="primary">
+        <CyberButton
+          color={startBtnColor}
+          id="start-normal"
+          onclick={onStartNormal}
+          variant="primary"
+        >
           START
         </CyberButton>
 
-        <CyberButton color={squareBtnColor} onclick={onStartSquare} variant="secondary">
+        <CyberButton
+          color={squareBtnColor}
+          id="start-square"
+          onclick={onStartSquare}
+          variant="secondary"
+        >
           SQUARE
         </CyberButton>
 

@@ -14,7 +14,7 @@ export const helpGroups: HelpGroup[] = [
     items: [
       { key: 'Arrows', description: 'Cardinal directions / Move box' },
       { key: 'Y/U/B/N', description: 'Diagonal directions' },
-      { key: 'Space', description: 'Pause' },
+      { key: 'Space', description: 'Pause or resume' },
       { key: 'C', description: 'Clear screen' },
       { key: 'D', description: 'Toggle disco' },
       { key: 'W/S', description: 'Font size' },
@@ -28,7 +28,7 @@ export const helpGroups: HelpGroup[] = [
       { key: 'Shift+T', description: "Toggle 'All 8 Directions' mode" },
       { key: 'PgUp/Dn', description: 'Change speed' },
       { key: '1-8', description: 'Change color' },
-      { key: 'Esc', description: 'Quit to menu' },
+      { key: 'Esc', description: 'Return to menu (also Enter)' },
     ],
   },
   {
@@ -37,7 +37,7 @@ export const helpGroups: HelpGroup[] = [
       { key: 'Swipe', description: 'Change rain direction / Move box' },
       { key: 'Menu', description: 'Return to settings' },
       { key: 'Hide/Show', description: 'Toggle the control panel' },
-      { key: 'Pause', description: 'Pause or play animation' },
+      { key: 'Pause or resume', description: 'Pause or play animation' },
       { key: 'Clear', description: 'Clear screen' },
       { key: 'Disco', description: 'Toggle disco' },
       { key: 'Mode', description: 'Switch mode' },

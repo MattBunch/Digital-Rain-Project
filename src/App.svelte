@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { CoreEngine } from '$lib/engine/CoreEngine';
   import SettingsMenu from '$lib/components/SettingsMenu.svelte';
   import MatrixCanvas from '$lib/components/MatrixCanvas.svelte';
@@ -64,14 +64,6 @@
 
     themeQuery?.addEventListener('change', handleThemeChange);
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() === 'f') {
-        showFps = !showFps;
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-
     const fpsInterval = setInterval(() => {
       if (engine && !menuVisible) {
         currentFps = engine.fps;
@@ -84,7 +76,7 @@
       engine?.stop();
       backgroundEngine?.stop();
       themeQuery?.removeEventListener('change', handleThemeChange);
-      window.removeEventListener('keydown', handleKeyDown);
+
       clearInterval(fpsInterval);
     };
   });
@@ -160,17 +152,20 @@
     backgroundEngine.setVisualTheme(resolvedTheme);
   });
 
+  let launcher = 'start-normal';
   function handleStartNormal() {
+    launcher = 'start-normal';
     settings.mode = 'normal';
     menuVisible = false;
   }
 
   function handleStartSquare() {
+    launcher = 'start-square';
     settings.mode = 'square';
     menuVisible = false;
   }
 
-  function handleReturnToMenu() {
+  async function handleReturnToMenu() {
     engine?.stop();
 
     if (engine?.ctx && engine?.canvas) {
@@ -180,17 +175,20 @@
 
     engine?.reset();
     menuVisible = true;
+    await tick();
+    document.getElementById(launcher)?.focus();
   }
 </script>
 
 <CRTOverlay>
-  <FpsCounter fps={currentFps} visible={showFps} />
+  <FpsCounter fps={currentFps} visible={showFps && !menuVisible} />
   <main>
     {#if menuVisible}
       <div class="background-rain">
         {#if backgroundEngine}
           <MatrixCanvas
             engine={backgroundEngine}
+            decorative
             mode="normal"
             onReturn={handleReturnToMenu}
             bind:discoOn={settings.discoOn}
@@ -214,6 +212,9 @@
       <MatrixCanvas
         {engine}
         mode={settings.mode}
+        onToggleFps={() => {
+          showFps = !showFps;
+        }}
         onReturn={handleReturnToMenu}
         bind:discoOn={settings.discoOn}
         bind:chosenColor={settings.chosenColor}

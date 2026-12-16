@@ -2,6 +2,7 @@
   import { scramble } from '$lib/utils/ScrambleAction';
 
   interface Props {
+    id?: string;
     onclick?: () => void;
     color?: string;
     variant?: 'primary' | 'secondary';
@@ -11,6 +12,7 @@
   }
 
   const {
+    id,
     onclick,
     color = '#00ff41',
     variant = 'primary',
@@ -39,6 +41,7 @@
 </script>
 
 <button
+  {id}
   bind:this={node}
   class="cyber-button {variant} {className}"
   style:--glow-color={color || '#00ff41'}

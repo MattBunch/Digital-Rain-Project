@@ -142,17 +142,17 @@ describe('MatrixCanvas', () => {
   it('handles return, pause, clear, speed, mode, and size keyboard shortcuts', async () => {
     const { engine, onReturn } = renderCanvas();
 
-    await fireEvent.keyDown(window, { key: 'Escape' });
-    await fireEvent.keyDown(window, { key: ' ' });
-    await fireEvent.keyDown(window, { key: 'c' });
-    await fireEvent.keyDown(window, { key: 'PageUp' });
-    await fireEvent.keyDown(window, { key: 'PageDown' });
-    await fireEvent.keyDown(window, { key: 'w' });
-    await fireEvent.keyDown(window, { key: 's' });
-    await fireEvent.keyDown(window, { key: 'q' });
-    await fireEvent.keyDown(window, { key: 'a' });
-    await fireEvent.keyDown(window, { key: 'r' });
-    await fireEvent.keyDown(window, { key: 'm' });
+    await fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    await fireEvent.keyDown(document.activeElement!, { key: ' ' });
+    await fireEvent.keyDown(document.activeElement!, { key: 'c' });
+    await fireEvent.keyDown(document.activeElement!, { key: 'PageUp' });
+    await fireEvent.keyDown(document.activeElement!, { key: 'PageDown' });
+    await fireEvent.keyDown(document.activeElement!, { key: 'w' });
+    await fireEvent.keyDown(document.activeElement!, { key: 's' });
+    await fireEvent.keyDown(document.activeElement!, { key: 'q' });
+    await fireEvent.keyDown(document.activeElement!, { key: 'a' });
+    await fireEvent.keyDown(document.activeElement!, { key: 'r' });
+    await fireEvent.keyDown(document.activeElement!, { key: 'm' });
 
     expect(onReturn).toHaveBeenCalled();
     expect(engine.pause).toHaveBeenCalled();
@@ -190,10 +190,10 @@ describe('MatrixCanvas', () => {
     const engine = createEngine();
     render(MatrixCanvasBindingWrapper, { props: { engine } });
 
-    await fireEvent.keyDown(window, { key: '2' });
+    await fireEvent.keyDown(document.activeElement!, { key: '2' });
     expect(screen.getByTestId('chosen-color')).toHaveTextContent('red');
 
-    await fireEvent.keyDown(window, { key: '8' });
+    await fireEvent.keyDown(document.activeElement!, { key: '8' });
     expect(engine.updateRandomColor).toHaveBeenCalled();
     expect(screen.getByTestId('chosen-color')).toHaveTextContent('random');
   });
@@ -201,19 +201,19 @@ describe('MatrixCanvas', () => {
   it('changes directions and only resets words for non-opposite turns', async () => {
     const { engine } = renderCanvas();
 
-    await fireEvent.keyDown(window, { key: 'ArrowRight' });
+    await fireEvent.keyDown(document.activeElement!, { key: 'ArrowRight' });
     expect(engine.direction).toBe('east');
     expect(engine.resetWordsArray).toHaveBeenCalledTimes(1);
 
-    await fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    await fireEvent.keyDown(document.activeElement!, { key: 'ArrowLeft' });
     expect(engine.direction).toBe('west');
     expect(engine.resetWordsArray).toHaveBeenCalledTimes(1);
 
-    await fireEvent.keyDown(window, { key: 'ArrowUp' });
+    await fireEvent.keyDown(document.activeElement!, { key: 'ArrowUp' });
     expect(engine.direction).toBe('north');
     expect(engine.resetWordsArray).toHaveBeenCalledTimes(2);
 
-    await fireEvent.keyDown(window, { key: 'y' });
+    await fireEvent.keyDown(document.activeElement!, { key: 'y' });
     expect(engine.direction).toBe('northwest');
     expect(engine.resetWordsArray).toHaveBeenCalledTimes(3);
   });
@@ -223,10 +223,10 @@ describe('MatrixCanvas', () => {
     engine.squareAnimationOn = true;
     renderCanvas(engine);
 
-    await fireEvent.keyDown(window, { key: 'ArrowLeft' });
-    await fireEvent.keyDown(window, { key: 'ArrowRight' });
-    await fireEvent.keyDown(window, { key: 'ArrowUp' });
-    await fireEvent.keyDown(window, { key: 'ArrowDown' });
+    await fireEvent.keyDown(document.activeElement!, { key: 'ArrowLeft' });
+    await fireEvent.keyDown(document.activeElement!, { key: 'ArrowRight' });
+    await fireEvent.keyDown(document.activeElement!, { key: 'ArrowUp' });
+    await fireEvent.keyDown(document.activeElement!, { key: 'ArrowDown' });
 
     expect(engine.moveSquareLeft).toHaveBeenCalledWith(false);
     expect(engine.moveSquareRight).toHaveBeenCalledWith(false);
@@ -326,7 +326,7 @@ describe('MatrixCanvas', () => {
 
   it('returns to settings on canvas click and keyboard activation', async () => {
     const { onReturn } = renderCanvas();
-    const canvas = screen.getByRole('button', { name: 'Return to settings' });
+    const canvas = screen.getByRole('application');
 
     await fireEvent.click(canvas);
     await fireEvent.keyDown(canvas, { key: 'Enter' });
@@ -342,11 +342,8 @@ describe('MatrixCanvas', () => {
     await screen.findByRole('button', { name: 'Return to settings' });
 
     await fireEvent.click(canvas);
-    await fireEvent.keyDown(canvas, { key: 'Enter' });
-
     expect(onReturn).not.toHaveBeenCalled();
-    expect(canvas).not.toHaveAttribute('role');
-    expect(canvas).not.toHaveAttribute('aria-label');
+    expect(canvas).toHaveFocus();
   });
 
   it('returns to settings from the coarse-pointer mobile menu button', async () => {

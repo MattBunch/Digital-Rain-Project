@@ -14,6 +14,7 @@
 </script>
 
 <BaseModal {isOpen} {onClose} title="SYSTEM_MANUAL" {color}>
+  <p>Keyboard shortcuts work while the animation has focus.</p>
   <div class="groups-container">
     {#each helpGroups as group (group.title)}
       <section class="help-group">
