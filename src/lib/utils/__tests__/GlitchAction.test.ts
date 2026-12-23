@@ -41,7 +41,7 @@ describe('glitchClick', () => {
     runNextFrame(50);
     expect(node.style.transform).toMatch(/^translateX\(/);
     expect(node.style.filter).toContain('blur(');
-    expect(node.style.textShadow).toContain('rgba(255,0,0,0.7)');
+    expect(node.style.textShadow).toContain('rgba(255, 0, 0, 0.7)');
 
     runNextFrame(100);
     expect(node.style.textShadow).toBe('none');

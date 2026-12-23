@@ -35,7 +35,7 @@ describe('signalMorph', () => {
     expect(node.style.filter).toContain('blur(2.5px)');
     expect(node.style.filter).toContain('brightness(1.25)');
     expect(node.style.opacity).toBe('0.5');
-    expect(node.style.textShadow).toContain('rgba(255,0,60,0.8)');
+    expect(node.style.textShadow).toContain('rgba(255, 0, 60, 0.8)');
 
     transition.tick(1);
     expect(node.style.textShadow).toBe('none');
